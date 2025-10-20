@@ -1,0 +1,213 @@
+/* ---- YOUR ORIGINAL STYLES ---- */
+html, body, #root { height: 100%; margin: 0; font-family: Arial, sans-serif; }
+
+.page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.header, .footer {
+  background: palegreen;
+  text-align: center;
+  padding: 1em;
+  width: 100%;
+}
+
+.header h1 { margin: 0; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 220px);
+  gap: 24px;
+  justify-content: center;
+  align-content: start;
+  padding: 24px 32px 64px;
+}
+
+.books, .add {
+  width: 220px;
+  height: 320px;
+  border: 1px solid #000;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: background 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.books:hover, .add:hover {
+  background: #e6ffe6;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.books {
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  align-items: start;
+  text-align: center;
+  padding: 10px;
+}
+
+.book-img {
+  max-width: 85%;
+  max-height: 180px;
+  object-fit: contain;
+  justify-self: center;
+  align-self: center;
+}
+
+.book-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 8px 8px 4px;
+  height: 40px;
+  overflow: hidden;
+}
+
+.price {
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.add {
+  display: grid;
+  place-items: center;
+  background: #f3f3f3;
+}
+
+.add span, .add h1, .add h5 {
+  margin: 0;
+  font-weight: 700;
+  font-size: 22px;
+  color: #666;
+}
+
+.footer p { margin: 0; }
+
+/* ---- MINIMAL ADDITIONS (DO NOT CHANGE LAYOUT) ---- */
+
+/* selection highlight (keeps 220x320) */
+.books.selected {
+  border: 3px solid #2e3e56;
+  background: #f0f6ff;
+}
+
+/* small remove badge positioned over the card */
+.books { position: relative; }
+
+.remove-ribbon {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: #b33a5b;
+  color: #fff;
+  border: 0;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* CTA stays inside card width */
+.cta {
+  display: block;
+  background: #2e3e56;
+  color: #fff;
+  text-decoration: none;
+  text-align: center;
+  padding: 8px 10px;
+  border-radius: 2px;
+}
+
+/* simple modal */
+/* simple modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: grid;
+  place-items: center;
+  z-index: 1000;
+}
+.modal {
+  background: #fff;
+  width: 640px;              /* roomy, same as before */
+  padding: 32px 40px;        /* more even padding all around */
+  border-radius: 8px;
+  display: grid;
+  gap: 14px;                 /* consistent vertical space between elements */
+  box-sizing: border-box;    /* ensure padding is included in total width */
+}
+
+.modal h2 { margin: 0 0 8px; }
+
+/* labels above inputs, bold like the prof’s screenshot */
+.modal form label {
+  font-weight: 700;
+  display: block;
+  margin-top: 8px;
+  margin-bottom: 4px;
+}
+
+/* keep your existing input/button styles */
+.modal form input {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.modal form button {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: #2e3e56;
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Container to keep New card and buttons stacked together */
+.add-container {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+/* Stacked button group below the New card */
+.action-buttons {
+  display: grid;
+  gap: 6px;
+  width: 140px; /* slightly narrower than the book card */
+}
+
+/* Small Edit + Delete buttons (match your prof’s screenshot) */
+.edit-btn,
+.delete-btn {
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  padding: 6px 0;
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.edit-btn {
+  background: #7ec8e3; /* light blue */
+}
+
+.delete-btn {
+  background: #b33a5b; /* same red tone as your remove ribbon */
+}
+
+.edit-btn:hover {
+  background: #66b4d1;
+}
+
+.delete-btn:hover {
+  background: #9e2e4e;
+}
