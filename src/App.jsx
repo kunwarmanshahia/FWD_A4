@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "./index.css";
-import AddFn from "./addfn.jsx";
-import Book from "./book.jsx";
+import AddFn from "./AddFn.jsx";
+import Book from "./Book.jsx";
 // import initialBooks from "./data/books.json"; // not used for this phase
 
 function App() {
